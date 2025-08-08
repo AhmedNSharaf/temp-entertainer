@@ -1,3 +1,4 @@
+import 'package:enter_tainer/core/utils/app_colors.dart';
 import 'package:enter_tainer/core/utils/app_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -108,285 +109,287 @@ class _DetailsGridViewState extends State<DetailsGridView> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            widget.label,
-            style: TextStyle(fontFamily: AppFonts.cairoFontFamily),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          widget.label,
+          style: TextStyle(
+            fontFamily: AppFonts.cairoFontFamily,
+            color: Colors.white,
           ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.notifications_none),
-              onPressed: () {},
-            ),
-            IconButton(
-              icon: const Icon(Icons.favorite_border),
-              onPressed: () {},
-            ),
-            IconButton(
-              icon: const Icon(Icons.emoji_emotions_outlined),
-              onPressed: () {},
-            ),
-          ],
         ),
-        body: Column(
-          children: [
-            // Search and filters
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'اسم المطعم، المطبخ، أو الصنف...',
-                        hintStyle: TextStyle(
-                          fontFamily: AppFonts.cairoFontFamily,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      onChanged: _performSearch,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: const EdgeInsets.all(8),
-                    child: InkWell(
-                      onTap: () {
-                        Get.to(() => StationsScreen());
-                      },
-                      child: const Icon(Icons.map, color: Colors.black),
-                    ),
-                  ),
-                ],
-              ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+          onPressed: () => Get.back(),
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.notifications_none, color: Colors.white),
+            onPressed: () {},
+          ),
+          IconButton(
+            icon: const Icon(Icons.favorite_border, color: Colors.white),
+            onPressed: () {},
+          ),
+          IconButton(
+            icon: const Icon(
+              Icons.emoji_emotions_outlined,
+              color: Colors.white,
             ),
-            vSpace8,
-            SizedBox(
-              height: 40,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: filters.length,
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      itemBuilder: (context, index) {
-                        final filter = filters[index];
-                        final isSelected = selectedFilters.contains(index);
+            onPressed: () {},
+          ),
+        ],
+        backgroundColor: AppColors.appMainColor,
+      ),
+      body: Column(
+        children: [
+          // Search and filters
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: 'search_placeholder'.tr,
+                      hintStyle: TextStyle(
+                        fontFamily: AppFonts.cairoFontFamily,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onChanged: _performSearch,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.grey[200],
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  padding: const EdgeInsets.all(8),
+                  child: InkWell(
+                    onTap: () {
+                      Get.to(() => StationsScreen());
+                    },
+                    child: const Icon(Icons.map, color: Colors.black),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          vSpace8,
+          SizedBox(
+            height: 40,
+            child: Row(
+              children: [
+                Expanded(
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: filters.length,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    itemBuilder: (context, index) {
+                      final filter = filters[index];
+                      final isSelected = selectedFilters.contains(index);
 
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: FilterChip(
-                            selected: isSelected,
-                            onSelected: (_) async {
-                              if (index == 0) {
-                                // Toggle nearbyType: 0 -> 1 -> 2 -> 0
-                                setState(() {
-                                  if (!isSelected) {
-                                    selectedFilters.add(0);
-                                    nearbyType = 1;
-                                  } else {
-                                    nearbyType = (nearbyType + 1) % 3;
-                                    if (nearbyType == 0) {
-                                      selectedFilters.remove(0);
-                                    }
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: FilterChip(
+                          selected: isSelected,
+                          onSelected: (_) async {
+                            if (index == 0) {
+                              // Toggle nearbyType: 0 -> 1 -> 2 -> 0
+                              setState(() {
+                                if (!isSelected) {
+                                  selectedFilters.add(0);
+                                  nearbyType = 1;
+                                } else {
+                                  nearbyType = (nearbyType + 1) % 3;
+                                  if (nearbyType == 0) {
+                                    selectedFilters.remove(0);
                                   }
-                                });
-                                applyFilters();
-                              } else if (index == 3) {
-                                
-                              } else {
-                                setState(() {
-                                  if (isSelected) {
-                                    selectedFilters.remove(index);
-                                  } else {
-                                    selectedFilters.add(index);
-                                  }
-                                });
-                                applyFilters();
-                              }
-                            },
-                            backgroundColor: Colors.white,
-                            selectedColor: Colors.black,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            labelPadding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                            ),
-                            materialTapTargetSize:
-                                MaterialTapTargetSize.shrinkWrap,
-                            label: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  filter["icon"],
-                                  size: 16,
+                                }
+                              });
+                              applyFilters();
+                            } else if (index == 3) {
+                            } else {
+                              setState(() {
+                                if (isSelected) {
+                                  selectedFilters.remove(index);
+                                } else {
+                                  selectedFilters.add(index);
+                                }
+                              });
+                              applyFilters();
+                            }
+                          },
+                          backgroundColor: Colors.white,
+                          selectedColor: Colors.black,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          labelPadding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                          ),
+                          materialTapTargetSize:
+                              MaterialTapTargetSize.shrinkWrap,
+                          label: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Icon(
+                                filter["icon"],
+                                size: 16,
+                                color: isSelected ? Colors.white : Colors.grey,
+                              ),
+                              Text(
+                                index == 0 && isSelected
+                                    ? (nearbyType == 1
+                                        ? "بالقرب مني"
+                                        : (nearbyType == 2
+                                            ? "بعيدة عني"
+                                            : "كل الأماكن"))
+                                    : filter["label"],
+                                style: TextStyle(
+                                  fontFamily: AppFonts.cairoFontFamily,
+
+                                  fontSize: 16,
                                   color:
-                                      isSelected ? Colors.white : Colors.grey,
+                                      isSelected ? Colors.white : Colors.black,
                                 ),
-                                Text(
-                                  index == 0 && isSelected
-                                      ? (nearbyType == 1
-                                          ? "بالقرب مني"
-                                          : (nearbyType == 2
-                                              ? "بعيدة عني"
-                                              : "كل الأماكن"))
-                                      : filter["label"],
-                                  style: TextStyle(
-                                    fontFamily: AppFonts.cairoFontFamily,
-
-                                    fontSize: 16,
-                                    color:
-                                        isSelected
-                                            ? Colors.white
-                                            : Colors.black,
+                              ),
+                              if (isSelected) ...[
+                                GestureDetector(
+                                  onTap: () {
+                                    if (index == 0) {
+                                      setState(() {
+                                        selectedFilters.remove(index);
+                                        nearbyType = 0;
+                                      });
+                                    } else {
+                                      setState(() {
+                                        selectedFilters.remove(index);
+                                      });
+                                    }
+                                    applyFilters();
+                                  },
+                                  child: Icon(
+                                    Icons.close,
+                                    size: 16,
+                                    color: Colors.white,
                                   ),
                                 ),
-                                if (isSelected) ...[
-                                  GestureDetector(
-                                    onTap: () {
-                                      if (index == 0) {
-                                        setState(() {
-                                          selectedFilters.remove(index);
-                                          nearbyType = 0;
-                                        });
-                                      } else {
-                                        setState(() {
-                                          selectedFilters.remove(index);
-                                        });
-                                      }
-                                      applyFilters();
-                                    },
-                                    child: Icon(
-                                      Icons.close,
-                                      size: 16,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
                               ],
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          vSpace8,
+          // ViewModeToggle تحت الفلاتر
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: Row(
+              children: [
+                Text(
+                  'view_mode'.tr,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontFamily: AppFonts.cairoFontFamily,
+                  ),
+                ),
+                const Spacer(),
+                ViewModeToggle(
+                  isFullWidthView: isFullWidthView,
+                  onChanged: (val) => setState(() => isFullWidthView = val),
+                ),
+              ],
+            ),
+          ),
+          // Show items count
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Row(
+              children: [
+                Text(
+                  'items_count'.trParams({
+                    'count': filteredSubCategories.length.toString(),
+                  }),
+                  style: TextStyle(
+                    fontFamily: AppFonts.cairoFontFamily,
+                    fontSize: 14,
+                    color: Colors.grey[600],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child:
+                filteredSubCategories.isEmpty
+                    ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(
+                            Icons.search_off,
+                            size: 64,
+                            color: Colors.grey,
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            'لا توجد نتائج',
+                            style: TextStyle(
+                              fontFamily: AppFonts.cairoFontFamily,
+
+                              fontSize: 18,
+                              color: Colors.grey,
                             ),
+                          ),
+                        ],
+                      ),
+                    )
+                    : ListView.builder(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      itemCount: filteredSubCategories.length,
+                      itemBuilder: (context, index) {
+                        final r = filteredSubCategories[index];
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                          child: UnifiedRestaurantCard(
+                            name: r["name"]?.toString() ?? '',
+                            cuisine: r["cuisine"]?.toString() ?? '',
+                            location: r["location"]?.toString() ?? '',
+                            rating: r["rating"]?.toString() ?? '',
+                            status:
+                                r["deliveryOnly"] == true
+                                    ? 'توصيل فقط'
+                                    : (r["delivery"] == true
+                                        ? 'التوصيل متاح'
+                                        : 'غير متاح'),
+                            imageUrl: r["image"]?.toString() ?? '',
+                            isFullWidthView: isFullWidthView,
+                            onTap: () {
+                              Get.to(
+                                () => ProductDetailsPage(
+                                  productName: r["name"] ?? '',
+                                  label: widget.label,
+                                ),
+                              );
+                            },
                           ),
                         );
                       },
                     ),
-                  ),
-                ],
-              ),
-            ),
-            vSpace8,
-            // ViewModeToggle تحت الفلاتر
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: Row(
-                children: [
-                  Text(
-                    'طريقة العرض:',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontFamily: AppFonts.cairoFontFamily,
-                    ),
-                  ),
-                  const Spacer(),
-                  ViewModeToggle(
-                    isFullWidthView: isFullWidthView,
-                    onChanged: (val) => setState(() => isFullWidthView = val),
-                  ),
-                ],
-              ),
-            ),
-            // Show items count
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              child: Row(
-                children: [
-                  Text(
-                    'عدد العناصر: ${filteredSubCategories.length}',
-                    style: TextStyle(
-                      fontFamily: AppFonts.cairoFontFamily,
-
-                      fontSize: 14,
-                      color: Colors.grey[600],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child:
-                  filteredSubCategories.isEmpty
-                      ? Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(
-                              Icons.search_off,
-                              size: 64,
-                              color: Colors.grey,
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              'لا توجد نتائج',
-                              style: TextStyle(
-                                fontFamily: AppFonts.cairoFontFamily,
-
-                                fontSize: 18,
-                                color: Colors.grey,
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                      : ListView.builder(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        itemCount: filteredSubCategories.length,
-                        itemBuilder: (context, index) {
-                          final r = filteredSubCategories[index];
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12.0,
-                            ),
-                            child: UnifiedRestaurantCard(
-                              name: r["name"]?.toString() ?? '',
-                              cuisine: r["cuisine"]?.toString() ?? '',
-                              location: r["location"]?.toString() ?? '',
-                              rating: r["rating"]?.toString() ?? '',
-                              status:
-                                  r["deliveryOnly"] == true
-                                      ? 'توصيل فقط'
-                                      : (r["delivery"] == true
-                                          ? 'التوصيل متاح'
-                                          : 'غير متاح'),
-                              imageUrl: r["image"]?.toString() ?? '',
-                              isFullWidthView: isFullWidthView,
-                              onTap: () {
-                                Get.to(
-                                  () => ProductDetailsPage(
-                                    productName: r["name"] ?? '',
-                                    label: widget.label,
-                                    
-                                  ),
-                                );
-                              },
-                            ),
-                          );
-                        },
-                      ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

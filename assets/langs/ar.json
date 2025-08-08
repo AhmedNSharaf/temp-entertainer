@@ -588,5 +588,9 @@
   "register_button_customer": "إنشاء حساب",
     "home": "الرئيسية",
   "latest_offers": "أحدث العروض",
-  "monthly_offers": "العروض الشهرية"
+  "monthly_offers": "العروض الشهرية",
+  "view_mode": "طريقة العرض",
+  "search_placeholder": "اسم المطعم، المطبخ، أو الصنف...",
+  "items_count": "عدد العناصر: @count"
+
 }

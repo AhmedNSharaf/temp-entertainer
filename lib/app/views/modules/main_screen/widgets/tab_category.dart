@@ -45,7 +45,7 @@ class TopCategoryList extends StatelessWidget {
                     child: CircleAvatar(
                       radius: 20,
                       backgroundColor: Colors.blue[50],
-                      backgroundImage: NetworkImage(item.icon ?? ''),
+                      backgroundImage: NetworkImage('http://194.164.201.35:5000${item.icon ?? ''}'),
                     ),
                   ),
                   const SizedBox(height: 6),

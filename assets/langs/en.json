@@ -603,6 +603,10 @@
   "No countries found": "No countries found",
     "home": "Home",
   "latest_offers": "Latest Offers",
-  "monthly_offers": "Monthly Offers"
+  "monthly_offers": "Monthly Offers",
+  "view_mode": "View Mode",
+  "search_placeholder": "Restaurant name, cuisine, or category...",
+  "items_count": "Items count: @count"
+
 
 }
