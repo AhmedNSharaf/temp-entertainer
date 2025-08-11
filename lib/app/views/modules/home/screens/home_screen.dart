@@ -88,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               items: [
                 _buildBottomNavigationItem(
                   iconData: Icons.home_rounded,
-                  label: 'الرئيسية',
+                  label: 'home'.tr,
                   isSelected: controller.selectedBottomBarIndex == 0,
                 ),
                 // _buildBottomNavigationItem(
@@ -103,12 +103,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 // ),
                 _buildBottomNavigationItem(
                   iconData: Icons.shopping_cart_rounded,
-                  label: 'شراء',
+                  label: 'buy'.tr,
                   isSelected: controller.selectedBottomBarIndex == 1,
                 ),
                 _buildBottomNavigationItem(
                   iconData: Icons.person_rounded,
-                  label: 'حسابي',
+                  label: 'Profile'.tr,
                   isSelected: controller.selectedBottomBarIndex == 2,
                 ),
               ],

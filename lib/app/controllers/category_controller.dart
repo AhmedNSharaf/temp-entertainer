@@ -1,3 +1,4 @@
+import 'package:enter_tainer/app/controllers/auth_controller.dart';
 import 'package:enter_tainer/app/models/quick_link_model.dart';
 import 'package:enter_tainer/core/services/category_service.dart';
 import 'package:get/get.dart';
@@ -73,6 +74,8 @@ class CategoryController extends GetxController {
 
   Future<void> loadCategories() async {
     final prefs = await SharedPreferences.getInstance();
+    // AuthController authController = Get.find<AuthController>();
+    // await authController.refreshToken();
     final token = prefs.getString('token'); // ✅ بدل 'token' بـ 'access_token'
 
     if (token == null) {

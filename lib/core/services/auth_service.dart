@@ -44,6 +44,36 @@ class AuthService {
     }
   }
 
+  Future<Map<String, dynamic>?> refreshToken({required String refreshToken}) async {
+    final url = Uri.parse('$baseUrl/users/refreshtoken');
+
+    try {
+      final response = await http.post(
+        url,
+        headers: {
+          'Authorization':
+              'Bearer $refreshToken',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        mPrint('Token refreshed successfully: ${responseData['token']}');
+        mPrint('status code: ${response.statusCode}');
+        return responseData;
+      } else {
+        mPrint(
+          'Failed to refresh     pppppppppppppppppppppppp  token: ${response.body}',
+        );
+        return null;
+      }
+    } catch (e) {
+      mPrint('Error refreshing token: $e');
+      return null;
+    }
+  }
+
   /// Verify OTP
   Future<bool> verifyOtp({required String email, required String otp}) async {
     final url = Uri.parse('$baseUrl/users/auth/verify-otp');
@@ -200,5 +230,4 @@ class AuthService {
       };
     }
   }
-
 }

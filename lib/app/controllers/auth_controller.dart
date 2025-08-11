@@ -812,4 +812,34 @@ class AuthController extends GetxController {
       isResending.value = false;
     }
   }
+
+  Future<bool> refreshToken() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final refreshToken = prefs.getString('refreshToken');
+      final savedToken = prefs.getString('token');
+      final response = await _authService.refreshToken(
+        refreshToken: refreshToken!,
+      );
+      final token = response!['token'];
+      mPrint('🔁 Response from refreshToken: $response');
+      if (token != null) {
+        // mPrint('✅ Token refreshed successfully: ${token['token']}');
+        await _saveTokens(token, refreshToken);
+        final savedTokenAfterRefresh = prefs.getString('token');
+        mPrint('🔁 Saved Token: $savedToken');
+        mPrint('🔁 Token: $token');
+        mPrint('✅ Saved token after refresh: $savedTokenAfterRefresh');
+        // mPrint( '✅ Tokens saved: ${token['token']}');
+        mPrint('✅ Refresh token: $token');
+        return true;
+      } else {
+        mPrint('❌ Failed to refresh token');
+        return false;
+      }
+    } catch (e) {
+      mPrint('🚨 Error refreshing token: $e');
+      return false;
+    }
+  }
 }

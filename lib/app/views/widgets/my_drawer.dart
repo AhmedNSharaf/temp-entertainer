@@ -391,8 +391,8 @@ class SettingRow extends StatelessWidget {
               color: const Color(0xff0E7167),
             ),
             const SizedBox(width: 8),
-            const Text(
-              'الإعدادات',
+            Text(
+              'settings'.tr,
               style: TextStyle(
                 fontSize: 14,
                 color: Color(0xff0E7167),

@@ -28,11 +28,11 @@ Future<void> main() async {
   Get.put<ApiService>(ApiService(), permanent: true);
   Get.put<FavoritesController>(FavoritesController(), permanent: true);
   Get.put<SuperNotificationService>(SuperNotificationService(), permanent: true);
-
+  
   final authController = Get.put<AuthController>(AuthController(), permanent: true);
   final bool isLoggedIn = await authController.checkLoginStatus();
   final String? userType = await authController.getSavedUserType();
-
+  authController.refreshToken(); // ✅ تحديث التوكن عند بدء التطبيق
   final String initialRoute =
       isLoggedIn
           ? userType == "customer"
